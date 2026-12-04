@@ -3,6 +3,11 @@ title: "Changelog"
 description: "Histórico de mudanças na API e na documentação."
 ---
 
+<Update label="2026-12-04" description="PIX pela API: comprador obrigatório e e-mail de confirmação">
+  - **Mudança incompatível:** `POST /v1/payment-intents` com `paymentMethod: "PIX"` passa a exigir `payer` com `name`, `identification` (CPF ou CNPJ) e `email`. Sem eles, a API responde `400`. Pagamentos com cartão e o checkout hospedado não mudam.
+  - Quando um PIX criado pela API é pago em produção, a Korbit envia ao `payer.email` um e-mail de pagamento confirmado com o nome da sua loja, o valor e a referência. Veja [PIX](/pagamentos/pix#e-mail-de-pagamento-confirmado).
+</Update>
+
 <Update label="2026-10-05" description="SDK oficial para Node.js">
   - Lançamento do **`@korbitbr/sdk`**: recursos tipados para toda a API, idempotência automática, retries com backoff, paginação com cursor e verificação de webhooks nativa.
   - Instalação: `npm install @korbitbr/sdk` — veja a [documentação do SDK](/sdk/visao-geral).

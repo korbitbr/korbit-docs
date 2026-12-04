@@ -19,9 +19,34 @@ O PIX é gerado no momento da criação do payment intent (ou da sessão de chec
   </Step>
 </Steps>
 
+## Dados do comprador
+
+Todo PIX criado pela API identifica quem vai pagar no campo `payer`, que é **obrigatório**:
+
+| Campo | Obrigatório | Formato |
+| --- | --- | --- |
+| `payer.name` | Sim | 2 a 100 caracteres |
+| `payer.identification.type` | Sim | `CPF` ou `CNPJ` |
+| `payer.identification.number` | Sim | Só dígitos, 11 (CPF) ou 14 (CNPJ) |
+| `payer.email` | Sim | E-mail válido, até 254 caracteres |
+| `payer.phone` | Não | Só dígitos, com DDD (10 a 13) |
+
+Sem `payer` ou sem `payer.email`, a API responde `400`. O checkout hospedado já coleta esses dados do comprador.
+
+## E-mail de pagamento confirmado
+
+Quando um PIX criado pela API é pago em produção, a Korbit envia ao `payer.email` um e-mail de **pagamento confirmado**, com o nome da sua loja, o valor, a data, a descrição do payment intent e o identificador dele como referência.
+
+Como a Korbit processa o pagamento, o comprovante no banco do comprador pode mostrar a Korbit ou um parceiro de pagamentos, e não o nome da sua loja. O e-mail liga o pagamento à sua venda, para o comprador reconhecer a cobrança, e reduz contestações de quem não reconhece o recebedor.
+
+- O e-mail sai uma única vez, só depois da confirmação (`SUCCEEDED`). PIX expirado ou cancelado não gera e-mail.
+- Use uma `description` que o comprador reconheça, como o número do pedido.
+- No sandbox nenhum e-mail é enviado.
+- Ele não substitui a sua comunicação com o cliente (entrega, acesso ao produto, nota fiscal).
+
 ## Expiração
 
-O PIX tem TTL próprio (padrão de 900 segundos). Um código expirado **não pode ser confirmado** pelo provedor mesmo que pago fora do prazo — nesse caso crie um novo payment intent. Configure `expiresInSeconds` conforme a experiência do seu checkout.
+O PIX tem TTL próprio, definido em `expiresInSeconds` (de 300 a 86.400 segundos; padrão de 3.600 pela API e de 900 no checkout hospedado). Depois de expirado, o payment intent **não é mais confirmado**, mesmo que o comprador pague fora do prazo: nesse caso crie um novo payment intent. Um pagamento feito depois da expiração não vira venda e é tratado pela Korbit com o comprador.
 
 ## Boas práticas
 

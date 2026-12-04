@@ -24,6 +24,11 @@ const payment = await korbit.payments.create({
   amount: 14990,            // centavos (BRL): R$ 149,90
   paymentMethod: 'PIX',
   externalReference: 'pedido-1042',
+  payer: {                  // obrigatório no PIX: recebe o e-mail de pagamento confirmado
+    name: 'Maria da Silva',
+    email: 'maria@exemplo.com.br',
+    identification: { type: 'CPF', number: '12345678909' },
+  },
 });
 
 // → REQUIRES_ACTION com o código copia-e-cola em payment.pix.copyAndPaste

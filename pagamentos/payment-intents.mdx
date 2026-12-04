@@ -29,9 +29,16 @@ curl -X POST https://api.korbit.com.br/v1/payment-intents \
     "paymentMethod": "PIX",
     "description": "Pedido #1042",
     "externalReference": "pedido-1042",
-    "expiresInSeconds": 900
+    "expiresInSeconds": 900,
+    "payer": {
+      "name": "Maria da Silva",
+      "email": "maria@exemplo.com.br",
+      "identification": { "type": "CPF", "number": "12345678909" }
+    }
   }'
 ```
+
+O `payer` é obrigatório no PIX, com nome, CPF/CNPJ e e-mail. Depois do pagamento, a Korbit envia ao comprador um e-mail de pagamento confirmado (veja [PIX](/pagamentos/pix#e-mail-de-pagamento-confirmado)).
 
 A resposta em `REQUIRES_ACTION` traz o código PIX **copia-e-cola** (e QR Code) para exibir ao comprador:
 
